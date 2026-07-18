@@ -1,12 +1,13 @@
 # SQLAnvil
 
-**SQL workflow tool for BigQuery, PostgreSQL, and Supabase.**
+**SQL workflow tool for BigQuery, PostgreSQL, Supabase, and MySQL/MariaDB.**
 
-SQLAnvil is an open-source fork of [Dataform OSS](https://github.com/dataform-co/dataform) (Apache 2.0), extended with first-class PostgreSQL and Supabase support. Define your data transformations in SQLX, have SQLAnvil compile them to idiomatic SQL, and run them against your warehouse — all from the CLI.
+SQLAnvil is an open-source fork of [Dataform OSS](https://github.com/dataform-co/dataform) (Apache 2.0), extended with first-class PostgreSQL, Supabase, and MySQL/MariaDB support. Define your data transformations in SQLX, have SQLAnvil compile them to idiomatic SQL, and run them against your warehouse — all from the CLI.
 
 - **BigQuery** — partitioning, clustering, labels, materialized views, `MERGE`-based incremental upserts
 - **PostgreSQL** — idiomatic DDL: native partitioning, `INSERT ... ON CONFLICT` upserts, btree/gin/gist/brin indexes, tablespaces, fillfactor
-- **Supabase** — RLS policies, Realtime publications, pgvector indexes, Supabase Wrappers *(coming soon)*
+- **Supabase** — everything Postgres, plus RLS policies, Realtime publications, pgvector indexes, Supabase Wrappers (FDW)
+- **MySQL / MariaDB** — one adapter validated against both: CTAS tables, `ON DUPLICATE KEY UPDATE` upserts, the full `mysql: {}` config block (engine/charset/collation, secondary indexes incl. `FULLTEXT`/`SPATIAL`, native partitioning), matview emulation
 
 ## Repositories
 
